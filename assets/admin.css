@@ -1,0 +1,10 @@
+/* The settings page: the form, and the button in a small window next to it. */
+.gototop-stage { position: sticky; top: 1rem; }
+.gototop-window {
+    position: relative; overflow: hidden; height: 22rem; border: 1px solid var(--line, #d5dae1); border-radius: .5rem;
+    background: repeating-linear-gradient(var(--surface, #f5f7fa) 0 .7rem, transparent .7rem 1.6rem) 1.5rem 1.5rem / calc(100% - 3rem) 100% no-repeat, var(--ground, #fff);
+}
+.gototop.gototop.is-preview { position: absolute; }
+.gototop-page { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 70rem) { .gototop-page { grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); } }
+.gototop-page [hidden] { display: none; }

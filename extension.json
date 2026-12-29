@@ -1,0 +1,10 @@
+{
+    "id": "gototop",
+    "name": "Go to top",
+    "version": "0.1.0",
+    "requires": "1.7.0",
+    "api": 1,
+    "type": "addon",
+    "description": "A button that takes visitors back to the top of the page - position, size, colours and shape are up to you.",
+    "namespace": "Modulento\\GoToTop"
+}

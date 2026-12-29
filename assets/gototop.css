@@ -1,0 +1,48 @@
+/* The button. What an administrator chose arrives as --gototop-… in a stylesheet of its own
+   (Style::css()). The class is written twice so a theme's rules for buttons do not win. */
+.gototop.gototop {
+    position: fixed; z-index: 80; bottom: calc(var(--gototop-bottom, 24px) + env(safe-area-inset-bottom, 0px));
+    display: grid; place-items: center; box-sizing: border-box; width: var(--gototop-size, 48px); height: var(--gototop-size, 48px);
+    min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none;
+    color: var(--gototop-colour, var(--on-accent, #fff)); cursor: pointer; opacity: 0; visibility: hidden;
+    transition: opacity .2s, visibility .2s;
+}
+.gototop.gototop.is-visible { opacity: var(--gototop-opacity, 1); visibility: visible; }
+/* The shape lies behind the arrow, so a shadow can follow it whatever it looks like. */
+.gototop.gototop::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; box-sizing: border-box;
+    border: var(--gototop-border, 0) solid var(--gototop-border-colour, transparent); background: var(--gototop-background, var(--accent, #1f5fbf));
+}
+.gototop.gototop { isolation: isolate; }
+.gototop.gototop svg { display: block; width: var(--gototop-icon, 50%); height: auto; aspect-ratio: 1; max-height: 90%; }
+.gototop .is-off { display: none; }
+.gototop.gototop.has-shadow { filter: drop-shadow(0 .25rem .5rem rgb(0 0 0 / .3)); }
+
+.gototop.gototop:hover, .gototop.gototop:focus-visible { opacity: 1; background: none; color: var(--gototop-hover-colour, var(--gototop-colour, var(--on-accent, #fff))); }
+.gototop.gototop:hover::before, .gototop.gototop:focus-visible::before { background: var(--gototop-hover-background, var(--gototop-background, var(--accent, #1f5fbf))); }
+.gototop.gototop:not(.is-visible) { opacity: 0; }
+.gototop.gototop:focus-visible { outline: 3px solid var(--text, #1c2430); outline-offset: 3px; }
+
+.gototop.at-bottom-right, .gototop.at-middle-right { right: calc(var(--gototop-side, 24px) + env(safe-area-inset-right, 0px)); left: auto; }
+.gototop.at-bottom-left, .gototop.at-middle-left { left: calc(var(--gototop-side, 24px) + env(safe-area-inset-left, 0px)); right: auto; }
+.gototop.at-bottom-center { left: calc(50% - var(--gototop-size, 48px) / 2); right: auto; }
+.gototop.gototop.at-middle-right, .gototop.gototop.at-middle-left { bottom: calc(50% - var(--gototop-size, 48px) / 2); }
+
+.gototop.gototop.is-circle::before { border-radius: 50%; }
+.gototop.gototop.is-rounded::before { border-radius: var(--gototop-radius, 12px); }
+.gototop.gototop.is-pill { height: calc(var(--gototop-size, 48px) * 1.6); }
+.gototop.gototop.is-pill::before { border-radius: 999px; }
+.gototop.gototop.is-pill.at-middle-right, .gototop.gototop.is-pill.at-middle-left { bottom: calc(50% - var(--gototop-size, 48px) * .8); }
+.gototop.gototop.is-plain::before { display: none; }
+.gototop.gototop.is-plain { color: var(--gototop-colour, var(--accent, #1f5fbf)); }
+.gototop.gototop.is-plain:hover, .gototop.gototop.is-plain:focus-visible { color: var(--gototop-hover-colour, var(--gototop-colour, var(--accent, #1f5fbf))); }
+/* A border would be cut off at the slanted sides: the edge is a hexagon of its own, below the other. */
+.gototop.gototop.is-hexagon::before, .gototop.gototop.is-hexagon::after { clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+.gototop.gototop.is-hexagon::after {
+    content: ""; position: absolute; inset: 0; z-index: -2; background: var(--gototop-border-colour, transparent);
+}
+.gototop.gototop.is-hexagon::before { inset: var(--gototop-border, 0); border: 0; }
+
+@media (max-width: 40rem) { .gototop.gototop.not-on-phones:not(.is-preview) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gototop.gototop { transition: none; } }
+@media print { .gototop.gototop { display: none; } }

@@ -1,0 +1,7 @@
+{# On every public page, see Registrar::bodyScript(). Not while a page is edited: the editor has its own bar there. #}
+{% if not edit_mode() %}
+<link rel="stylesheet" href="{{ ext_asset('gototop', 'gototop.css') }}">
+<link rel="stylesheet" href="{{ stylesheet }}">
+{% include '@gototop/_button.twig' with {style: style, preview: false} only %}
+<script src="{{ ext_asset('gototop', 'gototop.js') }}" defer></script>
+{% endif %}

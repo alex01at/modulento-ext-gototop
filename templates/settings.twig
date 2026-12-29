@@ -1,0 +1,89 @@
+{% extends '@admin/layout.twig' %}
+
+{% block title %}{{ trans('gototop.menu') }} – {{ site_name }}{% endblock %}
+
+{% macro number(name, style, numbers) %}
+    <div class="field">
+        <label for="{{ name }}">{{ trans('gototop.field.' ~ name) }}</label>
+        <input id="{{ name }}" name="{{ name }}" type="number" step="1" min="{{ numbers[name][0] }}" max="{{ numbers[name][1] }}" value="{{ style[name] }}">
+    </div>
+{% endmacro %}
+{% macro choice(name, style, choices) %}
+    <div class="field">
+        <label for="{{ name }}">{{ trans('gototop.field.' ~ name) }}</label>
+        <select id="{{ name }}" name="{{ name }}">
+            {% for value in choices[name] %}
+                <option value="{{ value }}" {{ value == style[name] ? 'selected' }}>{{ trans('gototop.' ~ name ~ '.' ~ value) }}</option>
+            {% endfor %}
+        </select>
+    </div>
+{% endmacro %}
+{% macro colour(name, style) %}
+    <div class="field">
+        <label for="{{ name }}">{{ trans('gototop.field.' ~ name) }}</label>
+        <span class="colour-field"><input id="{{ name }}" name="{{ name }}" type="color" value="{{ style[name] }}"></span>
+    </div>
+{% endmacro %}
+{% macro tick(name, style) %}
+    <label class="checkbox"><input type="checkbox" name="{{ name }}" value="1" {{ style[name] ? 'checked' }}> <span>{{ trans('gototop.field.' ~ name) }}</span></label>
+{% endmacro %}
+
+{% block admin %}
+{% import _self as f %}
+<link rel="stylesheet" href="{{ ext_asset('gototop', 'gototop.css') }}">
+<link rel="stylesheet" href="{{ ext_asset('gototop', 'admin.css') }}">
+{% include '@admin/_page_header.twig' with {heading: trans('gototop.menu')} only %}
+
+<div class="gototop-page">
+<form method="post" action="{{ url('/admin/go-to-top') }}" id="gototop-form">
+    {{ csrf_field() }}
+    <fieldset class="card-box">
+        <legend>{{ trans('gototop.section.place') }}</legend>
+        <div class="field-grid">
+            {{ f.choice('position', style, choices) }}
+            {{ f.number('side', style, numbers) }}
+            {{ f.number('bottom', style, numbers) }}
+            {{ f.number('after', style, numbers) }}
+        </div>
+        <p><small>{{ trans('gototop.place_hint') }}</small></p>
+        {{ f.tick('mobile', style) }}
+    </fieldset>
+    <fieldset class="card-box">
+        <legend>{{ trans('gototop.section.shape') }}</legend>
+        <div class="field-grid">
+            {{ f.choice('shape', style, choices) }}
+            <div data-only="rounded">{{ f.number('radius', style, numbers) }}</div>
+            {{ f.number('size', style, numbers) }}
+            {{ f.choice('icon', style, choices) }}
+            {{ f.number('icon_size', style, numbers) }}
+        </div>
+    </fieldset>
+    <fieldset class="card-box">
+        <legend>{{ trans('gototop.section.colours') }}</legend>
+        {{ f.tick('theme_colours', style) }}
+        <div class="field-grid" data-only="own-colours">
+            {{ f.colour('background', style) }}
+            {{ f.colour('colour', style) }}
+            {{ f.colour('hover_background', style) }}
+            {{ f.colour('hover_colour', style) }}
+        </div>
+        <div class="field-grid" data-only="border">
+            {{ f.number('border', style, numbers) }}
+            {{ f.colour('border_colour', style) }}
+        </div>
+        <div class="field-grid">{{ f.number('opacity', style, numbers) }}</div>
+        {{ f.tick('shadow', style) }}
+    </fieldset>
+    <div class="button-row">
+        <button type="submit">{{ trans('core.account.save') }}</button>
+        <button type="submit" name="reset" value="1" class="btn-outline" data-confirm="{{ trans('gototop.reset_confirm') }}">{{ trans('gototop.reset') }}</button>
+    </div>
+</form>
+<section class="card-box gototop-stage">
+    <h2>{{ trans('gototop.preview') }}</h2>
+    <div class="gototop-window">{% include '@gototop/_button.twig' with {style: style, preview: true} only %}</div>
+    <p><small>{{ trans('gototop.preview_hint') }}</small></p>
+</section>
+</div>
+<script src="{{ ext_asset('gototop', 'preview.js') }}" defer></script>
+{% endblock %}
